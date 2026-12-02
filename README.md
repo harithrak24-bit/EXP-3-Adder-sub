@@ -19,31 +19,30 @@ half_add_sub_tb.v	Stimulus and VCD generation
 
 ### Verilog Program
 
-// gedit half_add_sub.v
-module half_adder (
+    module half_adder (
     input  wire A,
     input  wire B,
     output wire Sum,
     output wire Carry
-);
+    );
     assign Sum   = A ^ B;   // XOR
     assign Carry = A & B;   // AND
+    
 endmodule
  
-module half_subtractor (
+    module half_subtractor (
     input  wire A,
     input  wire B,
     output wire Diff,
     output wire Borrow
-);
+    );
     assign Diff   = A ^ B;      // XOR
     assign Borrow = (~A) & B;  // A' . B
 endmodule
 
 ### Testbench Program
 
-// gedit tb3.v
-module tb3;
+    module tb3;
     reg A, B;
     wire Sum, Carry;
     wire Diff, Borrow;
